@@ -17,12 +17,20 @@
 ## EDUCATION
 
 **KU Leuven, Leuven** — *Master of Electromechanical Engineering Technology*  
-September 2024 - present
+September 2024 - August 2025
 
 **Universiteit Antwerpen, Antwerp** — *Bachelor of Electromechanical Engineering Technology*  
 September 2020 - June 2024
 
 ## PROJECTS
+
+### Pneumatic Artificial Muscle - Master's thesis: medical equipment
+October 2024 - June 2025
+- Developed air-powered actuators for cardiac catheters that increase force output by 3.8× while fitting within the size constraints of blood vessels (no more than 5mm in diameter). This results in more stable positioning during heart procedures.
+- Built and tested miniaturised artificial muscles inspired by biological muscle structure, evaluating how design parameters like braid angle and diameter affect force generation and contraction behaviour.
+- Identified that real-world performance drops 40% due to friction and material stretch inside the 1+ meter catheter length.
+- Created an approach to match actuator capabilities with surgical requirements, showing that these muscles can achieve the necessary 90° bending for transseptal puncture at realistic operating pressures.
+- Simplified the manufacturing design by joining multiple muscle chambers into one assembly, reducing complexity and potential failure points while maintaining the force benefits of parallel actuation.
 
 ### EcoQanat — Finalist Sustainable Hospitality Challenge
 August 2024 - October 2024
@@ -31,12 +39,12 @@ August 2024 - October 2024
 - Responsible for technical details of a more efficient air-cooling system.
 - Pitching the idea to a jury of potential international investors.
 
-### Lens Focusing system — Thermal camera adjustment: [link](/Portfolio-for-Github-pages/Focus-mechanism_readme)
+### Lens Focusing system — Thermal camera adjustment: [click here for pictures](/Portfolio-for-Github-pages/Focus-mechanism_readme)
 October 2022 - December 2022
 - Designed and built a lens focusing system for a thermal camera, featuring precise adjustment and absolute position control.
 - Utilised a stepper motor with belt drive and an Arduino for control.
 
-### Automated grow box — Building and implementation: [link](/Portfolio-for-Github-pages/Plant-growing_readme)
+### Automated grow box — Building and implementation: [click here for pictures](/Portfolio-for-Github-pages/Plant-growing_readme)
 October 2021 - June 2022
 - Developed a 4-story rack with integrated water plumbing and light distribution as part of a course at University of Antwerp.
 - Implemented automation using a Raspberry Pi, relay switches, and soil moisture sensors to control the system.
@@ -46,7 +54,7 @@ April 2019 - June 2021
 - Constructed a 3-axis CNC, utilising an Arduino and stepper motors.
 - Developed three iterations to improve stability and performance.
 
-### Wind Tunnel — Constructing and testing a wind tunnel: [link](/Portfolio-for-Github-pages/Windtunnel_readme)
+### Wind Tunnel — Constructing and testing a wind tunnel: [click here for pictures](/Portfolio-for-Github-pages/Windtunnel_readme)
 September 2019 - April 2020
 - Designed, built, and tested a wind tunnel.
 - Achieved the goal of creating and visualising laminar flow.
@@ -56,6 +64,11 @@ September 2019 - April 2020
 2016 - present
 
 ## EXPERIENCE
+
+### Mechanical Maintenance Technician - Citribel Tienen
+August 2025
+- Carried out planned maintenance on a citric acid production process.
+- Welding, replacing drive belts, changing motors, disassembled a turbine dryer
 
 ### Internship, Leuven - Donaldson Company
 October 2023 - May 2024
@@ -82,7 +95,6 @@ Excel, Siemens NX, Autodesk Inventor, Fusion 360, EES, TwinCAT, FluidSIM, LabVIE
 - Italian B1
 - French A2
 
-## HOBBIES
-- Youth movement (Chiro)
+## SPORTS
 - Climbing
 - Biking
