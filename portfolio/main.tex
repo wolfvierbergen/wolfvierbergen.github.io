@@ -1,0 +1,28 @@
+% Resume (page 1) + portfolio booklet.
+% Content lives in data/cv.yaml; run `make` (build.py + latexmk).
+\documentclass{portfolio}
+
+\input{generated/personal}
+% \showphotofalse   % uncomment to hide the photo
+
+\begin{document}
+
+% =====================  PAGE 1: RESUME  =====================
+\cvheader
+
+\input{generated/education}
+
+% ---- Section order: swap these two lines ----
+\input{generated/experience}
+\input{generated/projects}
+% ---------------------------------------------
+
+\input{generated/skills}
+
+% =====================  PORTFOLIO PAGES  =====================
+% Phase 2: project spreads with images, generated from the
+% `portfolio:` blocks in data/cv.yaml.
+% \clearpage
+% \input{generated/portfolio}
+
+\end{document}
