@@ -150,3 +150,8 @@
   \else
     \usebox{\pfbox}\par
   \fi}
+
+% \pfcontinued{title}: small header on an entry's second page
+\newcommand{\pfcontinued}[1]{%
+  {\sffamily\small\bfseries\color{accent}#1\ \textendash\ continued}\par
+  \vspace{0.6ex}{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{2.5ex}}

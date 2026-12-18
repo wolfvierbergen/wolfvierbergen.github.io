@@ -115,6 +115,8 @@ CAPTION_H = 0.6    # cm, one caption line under a picture
 ROW_GAP = 0.45     # cm, space between gallery rows
 CHARS_PER_CM = 6.3 # body text at 10pt Charter
 LINE_H = 0.43      # cm
+MIN_GALLERY_SCALE = 0.55 # below this, the gallery moves to a page of its own
+CONT_HEADER_H = 1.6      # cm, header on that second page
 
 
 def text_h(paras: list, width_cm: float) -> float:
@@ -149,7 +151,7 @@ def row_h(row: list) -> float:
     return min((TEXTWIDTH - GAP * (len(row) - 1)) / a, ROW_MAX_H)
 
 
-def gallery(images: list, room: float) -> str:
+def gallery(images: list, room: float) -> tuple:
     """Pick the row layout with the largest pictures that fits in `room` cm.
 
     LaTeX (\\pfgallery) still shrinks it if the estimate was a bit off.
@@ -163,14 +165,14 @@ def gallery(images: list, room: float) -> str:
             scale = min(1.0, room / height)
             score = area * scale ** 2          # picture area after any shrinking
             if best_score is None or score > best_score + 1e-6:
-                best, best_score = rows, score
+                best, best_score, best_scale = rows, score, scale
     out = []
     for row in best:
         a = [aspect(i["file"]) for i in row]
         h = row_h(row)
         cells = "\\hspace{%.2fcm}" % GAP
         out.append("\\pfrow{" + cells.join(img(x, h * ax - 0.005, h) for x, ax in zip(row, a)) + "}")
-    return "\\pfgallery{%\n" + "\n".join(out) + "}"
+    return "\\pfgallery{%\n" + "\n".join(out) + "}", best_score, best_scale
 
 
 def portfolio_page(e: dict, kicker: str, subtitle: str) -> str:
@@ -191,18 +193,36 @@ def portfolio_page(e: dict, kicker: str, subtitle: str) -> str:
         right = TEXTWIDTH - h * a - 0.7
         used = max(h + CAPTION_H, text_h(paras, right) + (facts_h(pf.get("facts") or []) + 0.3 if facts else 0)) + 0.9
     else:
-        if images:
-            a = aspect(images[0]["file"])
-            h = min(TEXTWIDTH / a, HERO_MAX_H)
-            out.append("\\pfrow{" + img(images[0], h * a, h) + "}")
-            used = h + CAPTION_H + 0.75
-        else:
-            used = 0
-        out.append(f"\\pfbody{{{body}}}{{{facts}}}")
         left = TEXTWIDTH - 6.2 if facts else TEXTWIDTH
-        used += max(text_h(paras, left), facts_h(pf.get("facts") or []) if facts else 0) + 0.9
+        body_h = max(text_h(paras, left), facts_h(pf.get("facts") or []) if facts else 0) + 0.9
+        hero_tex, gallery_tex = "", ""
+        if images:
+            # Try smaller first pictures; keep the split with the most picture area.
+            a = aspect(images[0]["file"])
+            best = None
+            h_max = min(TEXTWIDTH / a, HERO_MAX_H)
+            for k in range(0, 9):
+                h = h_max * (1 - 0.05 * k)
+                room = PAGE_H - HEADER_H - (h + CAPTION_H + 0.75) - body_h
+                g, g_score, g_scale = gallery(images[1:], room) if len(images) > 1 else ("", 0.0, 1.0)
+                score = h * h * a + g_score
+                if best is None or score > best[0] + 1e-6:
+                    best = (score, h, g, g_scale)
+            _, h, gallery_tex, g_scale = best
+            if g_scale < MIN_GALLERY_SCALE:
+                # Too cramped: full-size first picture, gallery on a second page.
+                h = h_max
+                g = gallery(images[1:], PAGE_H - CONT_HEADER_H)[0]
+                gallery_tex = f"\\clearpage\n\\pfcontinued{{{esc(e['title'])}}}\n{g}"
+            hero_tex = "\\pfrow{" + img(images[0], h * a, h) + "}"
+        if hero_tex:
+            out.append(hero_tex)
+        out.append(f"\\pfbody{{{body}}}{{{facts}}}")
+        if gallery_tex:
+            out.append(gallery_tex)
+        return "\\clearpage\n" + "\n".join(out) + "\n"
     if len(images) > 1:
-        out.append(gallery(images[1:], PAGE_H - HEADER_H - used))
+        out.append(gallery(images[1:], PAGE_H - HEADER_H - used)[0])
     return "\\clearpage\n" + "\n".join(out) + "\n"
 
 

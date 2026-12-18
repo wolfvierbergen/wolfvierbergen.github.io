@@ -108,7 +108,12 @@ projects:
       - Built and tested miniaturised artificial muscles; studied how braid angle and diameter affect force and contraction. Found a 40% loss from friction and stretch along the 1+ m catheter.
       - Showed the muscles reach the 90° bend needed for transseptal puncture at realistic pressures, and simplified manufacturing by joining multiple chambers into one assembly.
     portfolio:
-      images: []
+      images:
+        - {file: images/pam-thesis/test-bench.jpg, caption: "Test bench: the pneumatic muscles pull on a force sensor"}
+        - {file: images/pam-thesis/test-bench-electronics.jpg, caption: "Arduino, pressure valve, air pressure sensor and force sensor amplifier"}
+        - {file: images/pam-thesis/intact-muscle.jpg, caption: "Intact muscle assembly on millimetre paper"}
+        - {file: images/pam-thesis/failed-muscle.jpg, caption: "Failed muscle: after braid damage, the inner bladder ruptured through"}
+        - {file: images/pam-thesis/nitinol-end-effector.jpg, caption: "Close-up of the nickel-titanium end effector"}
       facts:
         - {label: "Application", value: "Cardiac catheters, transseptal puncture"}
         - {label: "Size limit", value: "5 mm diameter"}
