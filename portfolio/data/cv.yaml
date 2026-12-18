@@ -74,7 +74,16 @@ experience:
     resume: true
     bullets:
       - Automated an oil filter test bench using **LabVIEW**, as part of my bachelor's thesis.
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/donaldson/oil-filter-test-bench.jpg, caption: "The oil filter test bench I automated"}
+      facts:
+        - {label: "Company", value: "Donaldson Company, Leuven"}
+        - {label: "Role", value: "Intern, bachelor's thesis"}
+        - {label: "Software", value: "LabVIEW"}
+      text: |
+        For my bachelor's thesis I did an internship at Donaldson in Leuven, a manufacturer of filtration systems.
+        I automated an oil filter test bench using LabVIEW.
 
   - id: hospitality
     title: Catering and Hospitality

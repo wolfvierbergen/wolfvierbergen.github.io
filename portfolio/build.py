@@ -92,6 +92,8 @@ GAP = 0.4          # cm between gallery images
 HERO_MAX_H = 9.5   # cm, full-width first picture
 SIDE_W = 7.0       # cm, portrait first picture next to the text
 SIDE_MAX_H = 11.0
+SOLO_SIDE_W = 9.5  # cm, same when it is the only picture
+SOLO_SIDE_MAX_H = 16.0
 ROW_MAX_H = 7.0    # cm, gallery rows: tallest
 ROW_MIN_H = 4.5    # cm, gallery rows: below this, start a new row
 
@@ -181,7 +183,10 @@ def portfolio_page(e: dict, kicker: str, subtitle: str) -> str:
     out = [f"\\pfheader{{{kicker}}}{{{esc(e['title'])}}}{{{subtitle}}}{{{dates(e)}}}{{{link}}}"]
     if images and aspect(images[0]["file"]) < 1.15:        # portrait/square: next to the text
         a = aspect(images[0]["file"])
-        h = min(SIDE_W / a, SIDE_MAX_H)
+        if len(images) == 1:        # no gallery below: give the picture more room
+            h = min(SOLO_SIDE_W / a, SOLO_SIDE_MAX_H)
+        else:
+            h = min(SIDE_W / a, SIDE_MAX_H)
         out.append(f"\\pfside{{{img(images[0], h * a, h)}}}{{{h * a:.2f}cm}}{{{body}}}{{{facts}}}")
         right = TEXTWIDTH - h * a - 0.7
         used = max(h + CAPTION_H, text_h(paras, right) + (facts_h(pf.get("facts") or []) + 0.3 if facts else 0)) + 0.9
