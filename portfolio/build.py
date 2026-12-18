@@ -96,6 +96,7 @@ SIDE_MAX_H = 11.0
 SOLO_SIDE_W = 9.5  # cm, same when it is the only picture
 SOLO_SIDE_MAX_H = 16.0
 ROW_MAX_H = 7.0    # cm, gallery rows: tallest
+SINGLE_ROW_MAX_H = 10.0  # cm, a picture alone in its row
 ROW_MIN_H = 4.5    # cm, gallery rows: below this, start a new row
 
 
@@ -152,7 +153,8 @@ def rows_for(images: list, per_row: int, min_h: float) -> list:
 
 def row_h(row: list) -> float:
     a = sum(aspect(i["file"]) for i in row)
-    return min((TEXTWIDTH - GAP * (len(row) - 1)) / a, ROW_MAX_H)
+    cap = SINGLE_ROW_MAX_H if len(row) == 1 else ROW_MAX_H
+    return min((TEXTWIDTH - GAP * (len(row) - 1)) / a, cap)
 
 
 def gallery(images: list, room: float) -> tuple:

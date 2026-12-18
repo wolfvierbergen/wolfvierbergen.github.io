@@ -135,7 +135,19 @@ projects:
     bullets:
       - Team of 4 developing a business plan, finalist at the Future Hospitality Summit in Dubai; responsible for the technical design of a more efficient air-cooling system.
       - Pitched the idea to a jury of international investors.
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/ecoqanat/poster.jpg, caption: "The EcoQanat poster at the Future Hospitality Summit in Dubai"}
+        - {file: images/ecoqanat/finals.jpg, caption: "Pitching on stage at the Sustainable Hospitality Challenge finals"}
+      facts:
+        - {label: "Team", value: "4 students"}
+        - {label: "My role", value: "Technical design of the cooling system"}
+        - {label: "Result", value: "Finalist, Future Hospitality Summit, Dubai"}
+        - {label: "Energy use", value: "30% lower than conventional cooling"}
+      text: |
+        EcoQanat was our entry for the Sustainable Hospitality Challenge. As a team of four we developed a business plan for a modular, eco-friendly cooling system for regions with high cooling demands, inspired by ancient Islamic architecture.
+        I was responsible for the technical details of the cooling system. The concept cuts energy consumption by 30%, repurposes wastewater and involves the local community.
+        We reached the finals at the Future Hospitality Summit in Dubai, where we pitched the idea on stage to a jury of international investors.
 
   - id: focus-mechanism
     title: Lens Focusing System
