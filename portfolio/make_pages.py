@@ -43,12 +43,20 @@ def projects_first() -> bool:
     return bool(re.search(r"^\\projectsfirsttrue", tex, re.M))
 
 
-def entry_md(e: dict, subtitle: str, base: str) -> str:
+def entry_md(e: dict, subtitle: str, base: str, children: list = ()) -> str:
     link = page_link(e, base)
     more = f": [click here for pictures]({link})" if link else ""
+    if children:   # the projects get their own pages; the main link is the company site
+        more = f": [website]({link})" if link else ""
     lines = [f"### {e['title']} — {subtitle}{more}", dates(e)]
     lines += [f"- {b}" for b in e.get("bullets") or []]
+    if children:
+        lines.append("- Projects: " + ", ".join(f"[{c['title']}]({page_link(c, base)})" for c in children))
     return "\n".join(lines) + "\n"
+
+
+def children_of(e: dict, items: list) -> list:
+    return [c for c in items if c.get("parent") == e.get("id")]
 
 
 def readme(cv: dict) -> str:
@@ -75,7 +83,8 @@ def readme(cv: dict) -> str:
         out.append(f"**{e['institution']}, {e['location']}** — *{e['degree']}*  \n{dates(e)}\n")
 
     sections = {
-        "EXPERIENCE": [entry_md(e, f"{e['organisation']}, {e['location']}", base)
+        "EXPERIENCE": [entry_md(e, f"{e['organisation']}, {e['location']}", base,
+                                children_of(e, cv.get("experience", [])))
                        for e in cv.get("experience", []) if e.get("resume", True)],
         "PROJECTS": [entry_md(e, e["tagline"], base)
                      for e in cv.get("projects", []) if e.get("resume", True)],
