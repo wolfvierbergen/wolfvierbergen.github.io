@@ -1,0 +1,7 @@
+generated/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz

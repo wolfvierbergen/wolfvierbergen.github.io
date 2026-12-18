@@ -1,0 +1,36 @@
+% Resume (page 1) + portfolio booklet.
+% Content lives in data/cv.yaml; run `make` (build.py + latexmk).
+\documentclass{portfolio}
+
+\input{generated/personal}
+% \showphotofalse   % uncomment to hide the photo
+
+% ---- Section order: \projectsfirstfalse = Professional Experience first,
+%      \projectsfirsttrue = Own Projects first (resume and portfolio) ----
+\projectsfirstfalse
+
+\begin{document}
+
+% =====================  PAGE 1: RESUME  =====================
+\cvheader
+\input{generated/education}
+\ifprojectsfirst
+  \input{generated/projects}
+  \input{generated/experience}
+\else
+  \input{generated/experience}
+  \input{generated/projects}
+\fi
+\input{generated/skills}
+
+% =====================  PORTFOLIO PAGES  =====================
+% One page per entry that has portfolio images or text in data/cv.yaml.
+\ifprojectsfirst
+  \input{generated/portfolio-projects}
+  \input{generated/portfolio-experience}
+\else
+  \input{generated/portfolio-experience}
+  \input{generated/portfolio-projects}
+\fi
+
+\end{document}

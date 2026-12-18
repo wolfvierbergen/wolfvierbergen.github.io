@@ -1,93 +1,90 @@
+<!-- Generated from portfolio/data/cv.yaml by portfolio/make_pages.py: edit that file, not this one. -->
+
 # Wolf Vierbergen
 
 <div style="display: flex; flex-wrap: wrap; align-items: start; gap: 20px; margin-bottom: 30px;">
     <div style="flex: 1; min-width: 300px;">
         <p><strong>Date of birth:</strong> 07 Dec. 2002<br>
-        <strong>Living in:</strong> Leuven<br>
+        <strong>Living in:</strong> Leuven, Belgium<br>
         <strong>Phone:</strong> +32 468 21 51 05<br>
         <strong>Email:</strong> vierbergen.wolf@gmail.com<br>
-        <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/wolf-vierbergen/">www.linkedin.com/in/wolf-vierbergen/</a></p>
+        <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/wolf-vierbergen/">www.linkedin.com/in/wolf-vierbergen</a><br>
+        <strong>GitHub:</strong> <a href="https://github.com/wolfvierbergen">github.com/wolfvierbergen</a></p>
     </div>
     <div style="width: 200px;">
         <img src="profiel_foto.jpg" alt="Profile Photo" style="width: 200px; border-radius: 5px;">
     </div>
 </div>
 
+**[Download my resume and portfolio (PDF)](portfolio/main.pdf)**
+
 
 ## EDUCATION
 
 **KU Leuven, Leuven** — *Master of Electromechanical Engineering Technology*  
-September 2024 - August 2025
+Sep. 2024 - Aug. 2025
 
-**Universiteit Antwerpen, Antwerp** — *Bachelor of Electromechanical Engineering Technology*  
-September 2020 - June 2024
+**University of Antwerp, Antwerp** — *Bachelor of Electromechanical Engineering Technology*  
+Sep. 2020 - Jun. 2024
+
+
+## EXPERIENCE
+
+### Mechanical Maintenance Technician — Citribel, Tienen: [click here for pictures](/Portfolio-for-Github-pages/Citribel_readme)
+Aug. 2025
+- Planned maintenance on a citric acid production process.
+- Welding, replacing drive belts and motors, disassembling a turbine dryer.
+
+### Engineering Intern (Bachelor's thesis) — Donaldson Company, Leuven: [click here for pictures](/Portfolio-for-Github-pages/Donaldson_readme)
+Oct. 2023 - May 2024
+- Automated an oil filter test bench using **LabVIEW**, as part of my bachelor's thesis.
+
+### Catering and Hospitality — Various employers, Leuven & Antwerp
+Feb. 2019 - Sep. 2024
+- Restaurants Den Domus, La Favola and KFC; banqueting at Hilton Hotel; climbing coordinator at De Stordeur.
+
 
 ## PROJECTS
 
-### Pneumatic Artificial Muscle - Master's thesis: medical equipment
-October 2024 - June 2025
-- Developed air-powered actuators for cardiac catheters that increase force output by 3.8× while fitting within the size constraints of blood vessels (no more than 5mm in diameter). This results in more stable positioning during heart procedures.
-- Built and tested miniaturised artificial muscles inspired by biological muscle structure, evaluating how design parameters like braid angle and diameter affect force generation and contraction behaviour.
-- Identified that real-world performance drops 40% due to friction and material stretch inside the 1+ meter catheter length.
-- Created an approach to match actuator capabilities with surgical requirements, showing that these muscles can achieve the necessary 90° bending for transseptal puncture at realistic operating pressures.
-- Simplified the manufacturing design by joining multiple muscle chambers into one assembly, reducing complexity and potential failure points while maintaining the force benefits of parallel actuation.
+### Pneumatic Artificial Muscle — Master's thesis, medical equipment: [click here for pictures](/Portfolio-for-Github-pages/Pneumatic-muscle_readme)
+Oct. 2024 - Jun. 2025
+- Developed air-powered actuators for cardiac catheters (max. 5 mm diameter) that increase force output **3.8x**, for more stable positioning during heart procedures.
+- Built and tested miniaturised artificial muscles; studied how braid angle and diameter affect force and contraction. Found a 40% loss from friction and stretch along the 1+ m catheter.
+- Showed the muscles reach the 90° bend needed for transseptal puncture at realistic pressures, and simplified manufacturing by joining multiple chambers into one assembly.
 
-### EcoQanat — Finalist Sustainable Hospitality Challenge
-August 2024 - October 2024
-- Worked in a team of 4 to develop a business plan for an innovative idea.
-- The project was part of the finals at the Future Hospitality Summit in Dubai.
-- Responsible for technical details of a more efficient air-cooling system.
-- Pitching the idea to a jury of potential international investors.
+### EcoQanat — Finalist Sustainable Hospitality Challenge: [click here for pictures](/Portfolio-for-Github-pages/EcoQanat_readme)
+Aug. 2024 - Oct. 2024
+- Team of 4 developing a business plan, finalist at the Future Hospitality Summit in Dubai; responsible for the technical concept of a more efficient air-cooling system.
+- Pitched the idea to a jury of international investors.
 
-### Lens Focusing system — Thermal camera adjustment: [click here for pictures](/Portfolio-for-Github-pages/Focus-mechanism_readme)
-October 2022 - December 2022
-- Designed and built a lens focusing system for a thermal camera, featuring precise adjustment and absolute position control.
-- Utilised a stepper motor with belt drive and an Arduino for control.
+### Lens Focusing System — Thermal camera adjustment: [click here for pictures](/Portfolio-for-Github-pages/Focus-mechanism_readme)
+Oct. 2022 - Dec. 2022
+- Designed and built a lens focusing system with precise adjustment and absolute position control, using a stepper motor with belt drive and an Arduino.
 
-### Automated grow box — Building and implementation: [click here for pictures](/Portfolio-for-Github-pages/Plant-growing_readme)
-October 2021 - June 2022
-- Developed a 4-story rack with integrated water plumbing and light distribution as part of a course at University of Antwerp.
-- Implemented automation using a Raspberry Pi, relay switches, and soil moisture sensors to control the system.
+### Automated Grow Box — Design and implementation: [click here for pictures](/Portfolio-for-Github-pages/Plant-growing_readme)
+Oct. 2021 - Jun. 2022
+- Built a 4-storey rack with integrated plumbing and lighting, automated with a Raspberry Pi, relays and soil moisture sensors (University of Antwerp course).
 
-### CNC machine — Desktop CNC mill
-April 2019 - June 2021
-- Constructed a 3-axis CNC, utilising an Arduino and stepper motors.
-- Developed three iterations to improve stability and performance.
+### CNC Machine — Desktop CNC mill: [click here for pictures](/Portfolio-for-Github-pages/CNC-machine_readme)
+Apr. 2019 - Jun. 2021
+- Constructed a 3-axis CNC mill with an Arduino and stepper motors; three iterations to improve stability and performance.
 
-### Wind Tunnel — Constructing and testing a wind tunnel: [click here for pictures](/Portfolio-for-Github-pages/Windtunnel_readme)
-September 2019 - April 2020
-- Designed, built, and tested a wind tunnel.
-- Achieved the goal of creating and visualising laminar flow.
-- Successfully characterised the performance of an aerofoil.
+### Wind Tunnel — Construction and testing: [click here for pictures](/Portfolio-for-Github-pages/Windtunnel_readme)
+Sep. 2019 - Apr. 2020
+- Designed, built and tested an open wind tunnel; created and visualised laminar flow and characterised the performance of an aerofoil.
 
 ### FabLab Leuven & Rome — Various small projects
 2016 - present
 
-## EXPERIENCE
-
-### Mechanical Maintenance Technician - Citribel Tienen
-August 2025
-- Carried out planned maintenance on a citric acid production process.
-- Welding, replacing drive belts, changing motors, disassembled a turbine dryer
-
-### Internship, Leuven - Donaldson Company
-October 2023 - May 2024
-- Completed an internship at Donaldson as part of my bachelor's thesis.
-- Worked on automating an oil filter test bench using LabVIEW.
-
-### Catering and Hospitality, Leuven & Antwerp
-February 2019 - September 2024
-- Worked in restaurants: Den Domus, La Favola and KFC.
-- Climbing coordinator at De Stordeur.
-- Banqueting employee at Hilton Hotel.
 
 ## SKILLS
 
 ### Hardware
-Programmable Logic Controller (PLC), 3D printing, CNC, Arduino.
+Programmable Logic Controllers (PLC), 3D printing, CNC, Arduino.
 
 ### Software
-Excel, Siemens NX, Autodesk Inventor, Fusion 360, EES, TwinCAT, FluidSIM, LabVIEW, Inkscape.
+Siemens NX, Autodesk Inventor, Fusion 360, LabVIEW, TwinCAT, EES, FluidSIM, Excel, Inkscape.
+
 
 ## LANGUAGES
 - Dutch C2
@@ -95,6 +92,7 @@ Excel, Siemens NX, Autodesk Inventor, Fusion 360, EES, TwinCAT, FluidSIM, LabVIE
 - Italian B1
 - French A2
 
-## SPORTS
+
+## INTERESTS
 - Climbing
 - Biking
