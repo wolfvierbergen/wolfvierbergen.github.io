@@ -62,7 +62,7 @@ experience:
         - {label: "Location", value: "Tienen"}
         - {label: "Work", value: "Welding, drive belts, motors, turbine dryer"}
       text: |
-        In August 2025 I worked in the maintenance team at Citribel in Tienen during the planned maintenance of the citric acid production process.
+        In August 2025 I worked in the maintenance team at Citribel in Tienen, we did the planned maintenance of the citric acid production process.
         The work included welding, replacing drive belts and motors, and disassembling a turbine dryer. Heavy parts were lifted out of the line with chain hoists and moved with forklifts, following strict safety procedures and protective equipment.
 
   - id: donaldson
@@ -118,7 +118,7 @@ projects:
         - {label: "Application", value: "Cardiac catheters, transseptal puncture"}
         - {label: "Size limit", value: "5 mm diameter"}
         - {label: "Force gain", value: "3.8x"}
-        - {label: "Bending", value: "90° at realistic pressures"}
+        - {label: "Bending", value: "90° at 6 bar"}
       text: |
         Developed air-powered actuators for cardiac catheters that increase force output by 3.8x while fitting within the size constraints of blood vessels (no more than 5 mm in diameter). This results in more stable positioning during heart procedures.
         Built and tested miniaturised artificial muscles inspired by biological muscle structure, evaluating how design parameters like braid angle and diameter affect force generation and contraction behaviour.
@@ -133,7 +133,7 @@ projects:
     end: Oct. 2024
     resume: true
     bullets:
-      - Team of 4 developing a business plan, finalist at the Future Hospitality Summit in Dubai; responsible for the technical design of a more efficient air-cooling system.
+      - Team of 4 developing a business plan, finalist at the Future Hospitality Summit in Dubai; responsible for the technical concept of a more efficient air-cooling system.
       - Pitched the idea to a jury of international investors.
     portfolio:
       images:
@@ -146,7 +146,7 @@ projects:
         - {label: "Energy use", value: "30% lower than conventional cooling"}
       text: |
         EcoQanat was our entry for the Sustainable Hospitality Challenge. As a team of four we developed a business plan for a modular, eco-friendly cooling system for regions with high cooling demands, inspired by ancient Islamic architecture.
-        I was responsible for the technical details of the cooling system. The concept cuts energy consumption by 30%, repurposes wastewater and involves the local community.
+        I was responsible for the technical concept of the cooling system. The concept cuts energy consumption by 30%, repurposes wastewater and involves the local community.
         We reached the finals at the Future Hospitality Summit in Dubai, where we pitched the idea on stage to a jury of international investors.
 
   - id: focus-mechanism
@@ -196,7 +196,7 @@ projects:
       facts:
         - {label: "Course", value: "Scientific project, University of Antwerp"}
         - {label: "My part", value: "Mechanical design and build"}
-        - {label: "Software", value: "Merlijn Stoffels"}
+        - {label: "Software", value: "Web interface, built by Merlijn Stoffels"}
         - {label: "Controller", value: "Raspberry Pi, MCP3008 ADC over SPI"}
         - {label: "Levels", value: "4, independently controlled"}
       text: |
