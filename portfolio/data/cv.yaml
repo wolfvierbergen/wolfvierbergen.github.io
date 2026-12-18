@@ -111,7 +111,14 @@ projects:
     link: https://wolfvierbergen.github.io/Portfolio-for-Github-pages/Focus-mechanism_readme
     bullets:
       - Designed and built a lens focusing system with precise adjustment and absolute position control, using a stepper motor with belt drive and an Arduino.
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/focus-mechanism/img_1715.jpg, caption: "Without camera"}
+        - {file: images/focus-mechanism/img_2508.jpg, caption: "With camera"}
+        - {file: images/focus-mechanism/img_1717.jpg, caption: ""}
+        - {file: images/focus-mechanism/img_2506.jpg, caption: ""}
+        - {file: images/focus-mechanism/img_2507.jpg, caption: ""}
+      text: ""
 
   - id: grow-box
     title: Automated Grow Box
@@ -122,7 +129,22 @@ projects:
     link: https://wolfvierbergen.github.io/Portfolio-for-Github-pages/Plant-growing_readme
     bullets:
       - Built a 4-storey rack with integrated plumbing and lighting, automated with a Raspberry Pi, relays and soil moisture sensors (University of Antwerp course).
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/grow-box/frontview.jpg, caption: "The front view"}
+        - {file: images/grow-box/sideview.jpg, caption: "The side view"}
+        - {file: images/grow-box/control.jpg, caption: "Control circuits"}
+        - {file: images/grow-box/power.jpg, caption: "Power"}
+        - {file: images/grow-box/pumpnvalves.jpg, caption: "Pump and valves"}
+        - {file: images/grow-box/website.jpg, caption: "Web interface (software by Merlijn Stoffels)"}
+        - {file: images/grow-box/photo-01.jpg, caption: ""}
+        - {file: images/grow-box/photo-02.jpg, caption: ""}
+        - {file: images/grow-box/photo-03.jpg, caption: ""}
+        - {file: images/grow-box/photo-04.jpg, caption: ""}
+        - {file: images/grow-box/photo-05.jpg, caption: ""}
+        - {file: images/grow-box/photo-06.jpg, caption: ""}
+        - {file: images/grow-box/photo-07.jpg, caption: ""}
+      text: ""
 
   - id: cnc
     title: CNC Machine
@@ -143,7 +165,40 @@ projects:
     link: https://wolfvierbergen.github.io/Portfolio-for-Github-pages/Windtunnel_readme
     bullets:
       - Designed, built and tested an open wind tunnel; created and visualised laminar flow and characterised the performance of an aerofoil.
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/windtunnel/overview.jpg, caption: "The complete assembled wind tunnel"}
+        - {file: images/windtunnel/v1-img_2843.jpg, caption: ""}
+        - {file: images/windtunnel/v1-sketch-223928.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-223938.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-223946.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-223953.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-224001.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-224017.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-224034.png, caption: ""}
+        - {file: images/windtunnel/v1-sketch-224056.png, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_2865.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_2866.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_2867.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3349.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3353.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3355.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3356.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3482.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3484.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3564.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3570.jpg, caption: ""}
+        - {file: images/windtunnel/v2-construction-img_3577.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3534.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3535.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3536.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3537.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3538.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3539.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3540.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_3541.jpg, caption: ""}
+        - {file: images/windtunnel/v2-general-img_4460.jpg, caption: ""}
+      text: ""
 
   - id: fablab
     title: FabLab Leuven & Rome
