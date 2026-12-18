@@ -6,8 +6,11 @@
 #    resume: true/false   -> show on the one-page resume (page 1) or not
 #    bullets:             -> short bullets used on the resume page
 #    link:                -> optional URL; the title becomes a clickable link
-#    portfolio:           -> material for the later portfolio pages
-#                            (images, long text). Not used on page 1.
+#    portfolio:           -> material for the portfolio pages (not page 1):
+#        images:  first one is the big picture; others form a gallery
+#        facts:   short label/value pairs in a side box
+#        text:    one paragraph per line
+#      An entry gets a portfolio page if it has images or text.
 #  Plain text only: & % $ # _ { } ~ ^ \ are escaped automatically.
 #  Use **bold** for emphasis inside bullets.
 # =====================================================================
@@ -54,7 +57,13 @@ experience:
         - {file: images/citribel/disassembled-linkage.jpg, caption: "Disassembled linkage and bearing"}
         - {file: images/citribel/protective-suit.jpg, caption: "Chemical protective suit for work on the process"}
         - {file: images/citribel/site-at-night.jpg, caption: "The Citribel site in Tienen at night"}
-      text: ""
+      facts:
+        - {label: "Company", value: "Citribel, citric acid production"}
+        - {label: "Location", value: "Tienen"}
+        - {label: "Work", value: "Welding, drive belts, motors, turbine dryer"}
+      text: |
+        In August 2025 I worked in the maintenance team at Citribel in Tienen during the planned maintenance of the citric acid production process.
+        The work included welding, replacing drive belts and motors, and disassembling a turbine dryer. Heavy parts were lifted out of the line with chain hoists and moved with forklifts, following strict safety procedures and protective equipment.
 
   - id: donaldson
     title: Engineering Intern (Bachelor's thesis)
@@ -91,6 +100,11 @@ projects:
       - Showed the muscles reach the 90° bend needed for transseptal puncture at realistic pressures, and simplified manufacturing by joining multiple chambers into one assembly.
     portfolio:
       images: []
+      facts:
+        - {label: "Application", value: "Cardiac catheters, transseptal puncture"}
+        - {label: "Size limit", value: "5 mm diameter"}
+        - {label: "Force gain", value: "3.8x"}
+        - {label: "Bending", value: "90° at realistic pressures"}
       text: |
         Developed air-powered actuators for cardiac catheters that increase force output by 3.8x while fitting within the size constraints of blood vessels (no more than 5 mm in diameter). This results in more stable positioning during heart procedures.
         Built and tested miniaturised artificial muscles inspired by biological muscle structure, evaluating how design parameters like braid angle and diameter affect force generation and contraction behaviour.
@@ -125,7 +139,16 @@ projects:
         - {file: images/focus-mechanism/img_1717.jpg, caption: ""}
         - {file: images/focus-mechanism/img_2506.jpg, caption: ""}
         - {file: images/focus-mechanism/img_2507.jpg, caption: ""}
-      text: ""
+      facts:
+        - {label: "Motor", value: "NEMA 14 dual-shaft stepper"}
+        - {label: "Driver", value: "DRV8825"}
+        - {label: "Controller", value: "Arduino Uno"}
+        - {label: "Feedback", value: "Multi-turn potentiometer"}
+        - {label: "Lens", value: "Mosaic Core 9.1 mm"}
+      text: |
+        A focus mechanism for a thermal camera: it turns the lens and always knows its absolute position.
+        A dual-shaft stepper motor drives the lens through a belt. Its rear shaft turns a multi-turn potentiometer, which gives the absolute position. The Arduino reads a target position (1 to 1000) over serial and moves the motor until the potentiometer matches.
+        The first version (November 2022) used a gear mechanism; the second (December 2022) switched to a belt drive.
 
   - id: grow-box
     title: Automated Grow Box
@@ -144,14 +167,16 @@ projects:
         - {file: images/grow-box/power.jpg, caption: "Power"}
         - {file: images/grow-box/pumpnvalves.jpg, caption: "Pump and valves"}
         - {file: images/grow-box/website.jpg, caption: "Web interface (software by Merlijn Stoffels)"}
-        - {file: images/grow-box/photo-01.jpg, caption: ""}
-        - {file: images/grow-box/photo-02.jpg, caption: ""}
-        - {file: images/grow-box/photo-03.jpg, caption: ""}
-        - {file: images/grow-box/photo-04.jpg, caption: ""}
-        - {file: images/grow-box/photo-05.jpg, caption: ""}
-        - {file: images/grow-box/photo-06.jpg, caption: ""}
-        - {file: images/grow-box/photo-07.jpg, caption: ""}
-      text: ""
+      facts:
+        - {label: "Course", value: "Scientific project, University of Antwerp"}
+        - {label: "My part", value: "Mechanical design and build"}
+        - {label: "Software", value: "Merlijn Stoffels"}
+        - {label: "Controller", value: "Raspberry Pi, MCP3008 ADC over SPI"}
+        - {label: "Levels", value: "4, independently controlled"}
+      text: |
+        A rack that waters and lights plants automatically, built for the course Scientific project. I worked on the mechanical side; Merlijn Stoffels wrote the control software and web interface.
+        The 4-storey rack has integrated water plumbing and light distribution. A Raspberry Pi reads the soil moisture sensors through an analog-to-digital converter and switches the pump, valves and lights through relays. Each level has its own watering schedule, set from a web interface.
+        One of the challenges was combining mains, 12, 5 and 3.3 V to power and control all the different parts.
 
   - id: cnc
     title: CNC Machine
@@ -179,7 +204,17 @@ projects:
         - {file: images/windtunnel/honeycomb.jpg, caption: "Honeycomb of 6600 straws (6 mm diameter, 60 mm long)"}
         - {file: images/windtunnel/fan-propeller.jpg, caption: "One of the four fans: brushless 210 W motor with a three-blade propeller"}
         - {file: images/windtunnel/pitot-tube.png, caption: "Measuring air speed with a pitot tube and liquid manometer"}
-      text: ""
+      facts:
+        - {label: "Team", value: "Maarten Espeel, Kobe Vlasselaer, Wolf Vierbergen"}
+        - {label: "Contraction ratio", value: "5.09:1"}
+        - {label: "Test section", value: "180 x 190 x 580 mm"}
+        - {label: "Air speed", value: "33 km/h (9.3 m/s), evenly distributed"}
+        - {label: "Drive", value: "4 x 210 W brushless motors"}
+        - {label: "Tools", value: "Fusion 360, laser cutting, 3D printing"}
+      text: |
+        Final project (GIP) in secondary school at Heilig-Hartinstituut Heverlee, mentored by Ludo Verluyten. As a team of three we designed, built and tested an open-circuit wind tunnel for aerodynamic testing.
+        Air enters through a honeycomb of 6600 straws and two nylon screens that reduce lateral and axial turbulence. A contraction with a fifth-order polynomial profile accelerates the flow into a transparent test section, where laminar flow was made visible with smoke. A 9.9° diffuser slows the air down again before it reaches four brushless fans.
+        We measured the air speed with a pitot tube and liquid manometer at several points across the test section, and tested a NACA 4412 aerofoil for lift at different angles of attack and speeds. The results closely matched the theoretical predictions.
 
   - id: fablab
     title: FabLab Leuven & Rome

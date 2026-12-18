@@ -86,3 +86,67 @@
     \end{minipage}%
   \fi
   \par\vspace{0.5ex}}
+
+% ---------- Section order (resume and portfolio) ----------
+\newif\ifprojectsfirst \projectsfirstfalse
+
+% =================== Portfolio pages ===================
+\definecolor{factbg}{HTML}{EEF3F8}
+\newcommand{\pfisempty}[3]{\if\relax\detokenize{#1}\relax #2\else #3\fi}
+
+% \pfheader{kicker}{title}{subtitle}{dates}{link}
+\newcommand{\pfheader}[5]{%
+  {\sffamily\small\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{0.8ex}
+  {\sffamily\bfseries\fontsize{24}{28}\selectfont\color{accent}#2}\par\vspace{1ex}
+  {\color{muted}#3\pfisempty{#4}{}{\cvcontactsep#4}%
+   \pfisempty{#5}{}{\cvcontactsep\href{#5}{More online}}}\par
+  \vspace{0.8ex}{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{2.5ex}}
+
+% \pfimage{file}{width}{height}{caption}
+\newcommand{\pfimage}[4]{%
+  \begin{minipage}[t]{#2}\vspace{0pt}%
+    \includegraphics[width=#2,height=#3]{#1}%
+    \pfisempty{#4}{}{\par\vspace{0.5ex}{\footnotesize\itshape\color{muted}#4\par}}%
+  \end{minipage}}
+
+% \pfrow{images}: one centred row of pictures
+\newcommand{\pfrow}[1]{\noindent\makebox[\linewidth][c]{#1}\par\vspace{2.5ex}}
+
+% facts box
+\newcommand{\pffact}[2]{{\sffamily\footnotesize\bfseries\color{accent}\MakeUppercase{#1}}\par
+  {\small #2}\par\vspace{1.2ex}}
+\newcommand{\pffacts}[1]{%
+  \colorbox{factbg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+    \vspace{1ex}#1\vspace{-1.2ex}\end{minipage}}}
+
+\newcommand{\pftext}[1]{{\setlength{\parskip}{1ex}#1\par}}
+
+% \pfbody{text}{facts}: text left, facts box right
+\newcommand{\pfbody}[2]{%
+  \pfisempty{#2}{\pftext{#1}}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-6.2cm\relax}\vspace{0pt}\pftext{#1}\end{minipage}%
+    \hfill
+    \begin{minipage}[t]{5.6cm}\vspace{0pt}\pffacts{#2}\end{minipage}}%
+  \par\vspace{3ex}}
+
+% \pfside{image}{image width}{text}{facts}: portrait picture left, text + facts right
+\newcommand{\pfside}[4]{%
+  \begin{minipage}[t]{#2}\vspace{0pt}#1\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-#2-0.7cm\relax}\vspace{0pt}
+    \pftext{#3}\pfisempty{#4}{}{\vspace{1.5ex}\pffacts{#4}}
+  \end{minipage}\par\vspace{3ex}}
+
+% \pfgallery{rows}: shrinks the gallery to the space left on the page,
+% so each entry stays on one page.
+\newsavebox{\pfbox}
+\newlength{\pfroom}
+\newcommand{\pfgallery}[1]{%
+  \par
+  \sbox{\pfbox}{\begin{minipage}{\linewidth}#1\end{minipage}}%
+  \setlength{\pfroom}{\dimexpr\pagegoal-\pagetotal-1.2\baselineskip\relax}%
+  \ifdim\dimexpr\ht\pfbox+\dp\pfbox\relax>\pfroom
+    {\centering\resizebox*{!}{\pfroom}{\usebox{\pfbox}}\par}%
+  \else
+    \usebox{\pfbox}\par
+  \fi}

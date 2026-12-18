@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "cv.yaml"
@@ -85,6 +86,133 @@ def entries(items, subtitle_key: str, location_key: str | None) -> str:
     return "\n".join(out)
 
 
+# ---------------- portfolio pages ----------------
+TEXTWIDTH = 17.8   # cm, must match the geometry in portfolio.cls
+GAP = 0.4          # cm between gallery images
+HERO_MAX_H = 9.5   # cm, full-width first picture
+SIDE_W = 7.0       # cm, portrait first picture next to the text
+SIDE_MAX_H = 11.0
+ROW_MAX_H = 7.0    # cm, gallery rows: tallest
+ROW_MIN_H = 4.5    # cm, gallery rows: below this, start a new row
+
+
+def aspect(path: str) -> float:
+    with Image.open(ROOT / path) as im:
+        from PIL import ImageOps
+        im = ImageOps.exif_transpose(im)
+        return im.width / im.height
+
+
+def img(i: dict, w: float, h: float) -> str:
+    return f"\\pfimage{{{i['file']}}}{{{w:.2f}cm}}{{{h:.2f}cm}}{{{esc(i.get('caption', ''))}}}"
+
+
+PAGE_H = 27.2      # cm, text height of an A4 page with the margins in portfolio.cls
+HEADER_H = 3.0     # cm, page header incl. rule
+CAPTION_H = 0.6    # cm, one caption line under a picture
+ROW_GAP = 0.45     # cm, space between gallery rows
+CHARS_PER_CM = 6.3 # body text at 10pt Charter
+LINE_H = 0.43      # cm
+
+
+def text_h(paras: list, width_cm: float) -> float:
+    per_line = width_cm * CHARS_PER_CM
+    return sum((len(p) // per_line + 1) * LINE_H + 0.15 for p in paras)
+
+
+def facts_h(facts: list) -> float:
+    per_line = 5.2 * CHARS_PER_CM
+    return 0.4 + sum(0.35 + (len(f["value"]) // per_line + 1) * LINE_H + 0.2 for f in facts)
+
+
+def rows_for(images: list, per_row: int, min_h: float) -> list:
+    """Greedy rows: add a picture while the row stays taller than min_h."""
+    rows, row = [], []
+    for x in images:
+        trial = row + [x]
+        a = sum(aspect(i["file"]) for i in trial)
+        h = (TEXTWIDTH - GAP * (len(trial) - 1)) / a
+        if row and (h < min_h or len(trial) > per_row):
+            rows.append(row)
+            row = [x]
+        else:
+            row = trial
+    if row:
+        rows.append(row)
+    return rows
+
+
+def row_h(row: list) -> float:
+    a = sum(aspect(i["file"]) for i in row)
+    return min((TEXTWIDTH - GAP * (len(row) - 1)) / a, ROW_MAX_H)
+
+
+def gallery(images: list, room: float) -> str:
+    """Pick the row layout with the largest pictures that fits in `room` cm.
+
+    LaTeX (\\pfgallery) still shrinks it if the estimate was a bit off.
+    """
+    best, best_score = None, None
+    for per_row in (2, 3, 4):
+        for min_h in (7.0, 6.0, 5.0, 4.5, 4.0, 3.5, 3.0, 2.5):
+            rows = rows_for(images, per_row, min_h)
+            height = sum(row_h(r) + CAPTION_H + ROW_GAP for r in rows)
+            area = sum(row_h(r) ** 2 * sum(aspect(i["file"]) for i in r) for r in rows)
+            scale = min(1.0, room / height)
+            score = area * scale ** 2          # picture area after any shrinking
+            if best_score is None or score > best_score + 1e-6:
+                best, best_score = rows, score
+    out = []
+    for row in best:
+        a = [aspect(i["file"]) for i in row]
+        h = row_h(row)
+        cells = "\\hspace{%.2fcm}" % GAP
+        out.append("\\pfrow{" + cells.join(img(x, h * ax - 0.005, h) for x, ax in zip(row, a)) + "}")
+    return "\\pfgallery{%\n" + "\n".join(out) + "}"
+
+
+def portfolio_page(e: dict, kicker: str, subtitle: str) -> str:
+    pf = e.get("portfolio") or {}
+    images = pf.get("images") or []
+    paras = [l.strip() for l in str(pf.get("text") or "").splitlines() if l.strip()]
+    facts = "".join(f"\\pffact{{{esc(f['label'])}}}{{{esc(f['value'])}}}" for f in pf.get("facts") or [])
+    body = "\n\n".join(esc(x) for x in paras)
+    link = url(e["link"]) if e.get("link") else ""
+    out = [f"\\pfheader{{{kicker}}}{{{esc(e['title'])}}}{{{subtitle}}}{{{dates(e)}}}{{{link}}}"]
+    if images and aspect(images[0]["file"]) < 1.15:        # portrait/square: next to the text
+        a = aspect(images[0]["file"])
+        h = min(SIDE_W / a, SIDE_MAX_H)
+        out.append(f"\\pfside{{{img(images[0], h * a, h)}}}{{{h * a:.2f}cm}}{{{body}}}{{{facts}}}")
+        right = TEXTWIDTH - h * a - 0.7
+        used = max(h + CAPTION_H, text_h(paras, right) + (facts_h(pf.get("facts") or []) + 0.3 if facts else 0)) + 0.9
+    else:
+        if images:
+            a = aspect(images[0]["file"])
+            h = min(TEXTWIDTH / a, HERO_MAX_H)
+            out.append("\\pfrow{" + img(images[0], h * a, h) + "}")
+            used = h + CAPTION_H + 0.75
+        else:
+            used = 0
+        out.append(f"\\pfbody{{{body}}}{{{facts}}}")
+        left = TEXTWIDTH - 6.2 if facts else TEXTWIDTH
+        used += max(text_h(paras, left), facts_h(pf.get("facts") or []) if facts else 0) + 0.9
+    if len(images) > 1:
+        out.append(gallery(images[1:], PAGE_H - HEADER_H - used))
+    return "\\clearpage\n" + "\n".join(out) + "\n"
+
+
+def portfolio(items, kicker: str, subtitle_key: str) -> str:
+    pages = []
+    for e in items:
+        pf = e.get("portfolio") or {}
+        if pf.get("images") or str(pf.get("text") or "").strip():
+            sub = esc(e.get(subtitle_key, ""))
+            if e.get("location"):
+                sub += f", {esc(e['location'])}"
+            pages.append(portfolio_page(e, kicker, sub))
+    return "\n".join(pages)
+
+
 def main() -> None:
     cv = yaml.safe_load(DATA.read_text(encoding="utf-8"))
     OUT.mkdir(exist_ok=True)
@@ -133,6 +261,11 @@ def main() -> None:
           "\\cvsection{Skills \\& Languages}\n" + skills
           + (f"\n\\cvskill{{Languages}}{{{langs}}}" if langs else "")
           + (f"\n\\cvskill{{Interests}}{{{interests}}}" if interests else ""))
+
+    write("portfolio-experience.tex",
+          portfolio(cv.get("experience", []), "Professional Experience", "organisation"))
+    write("portfolio-projects.tex",
+          portfolio(cv.get("projects", []), "Own Project", "tagline"))
 
     print(f"Wrote {len(list(OUT.glob('*.tex')))} files to {OUT.relative_to(ROOT)}/")
 

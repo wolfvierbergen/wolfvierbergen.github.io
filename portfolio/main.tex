@@ -5,24 +5,32 @@
 \input{generated/personal}
 % \showphotofalse   % uncomment to hide the photo
 
+% ---- Section order: \projectsfirstfalse = Professional Experience first,
+%      \projectsfirsttrue = Own Projects first (resume and portfolio) ----
+\projectsfirstfalse
+
 \begin{document}
 
 % =====================  PAGE 1: RESUME  =====================
 \cvheader
-
 \input{generated/education}
-
-% ---- Section order: swap these two lines ----
-\input{generated/experience}
-\input{generated/projects}
-% ---------------------------------------------
-
+\ifprojectsfirst
+  \input{generated/projects}
+  \input{generated/experience}
+\else
+  \input{generated/experience}
+  \input{generated/projects}
+\fi
 \input{generated/skills}
 
 % =====================  PORTFOLIO PAGES  =====================
-% Phase 2: project spreads with images, generated from the
-% `portfolio:` blocks in data/cv.yaml.
-% \clearpage
-% \input{generated/portfolio}
+% One page per entry that has portfolio images or text in data/cv.yaml.
+\ifprojectsfirst
+  \input{generated/portfolio-projects}
+  \input{generated/portfolio-experience}
+\else
+  \input{generated/portfolio-experience}
+  \input{generated/portfolio-projects}
+\fi
 
 \end{document}
