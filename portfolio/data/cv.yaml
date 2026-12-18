@@ -200,7 +200,22 @@ projects:
     resume: true
     bullets:
       - Constructed a 3-axis CNC mill with an Arduino and stepper motors; three iterations to improve stability and performance.
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/cnc/connected-to-laptop.jpg, caption: "Final version, connected to a laptop for control"}
+        - {file: images/cnc/perspective.jpg, caption: "All three axes run on linear slides"}
+        - {file: images/cnc/front.jpg, caption: "Front view"}
+        - {file: images/cnc/side-with-pcb.jpg, caption: "Side view with the motor driver PCB"}
+        - {file: images/cnc/top.jpg, caption: "Top view of the X and Y axes"}
+      facts:
+        - {label: "Axes", value: "3, on linear slides"}
+        - {label: "Drive", value: "Stepper motors with lead screws"}
+        - {label: "Cutting head", value: "Dremel"}
+        - {label: "Electronics", value: "Arduino, custom PCB for the motor drivers"}
+        - {label: "Versions", value: "3 iterations, 2019 to 2021"}
+      text: |
+        A desktop 3-axis CNC mill that I designed and built myself, improving it over three iterations for better stability and performance.
+        This last version has all three axes on linear slides, each driven by a stepper motor and lead screw. A Dremel serves as the cutting head. The stepper motor drivers sit on a custom PCB, controlled by an Arduino and a laptop.
 
   - id: windtunnel
     title: Wind Tunnel

@@ -4,6 +4,7 @@
 Usage: python3 build.py   (run from anywhere; paths are relative to this file)
 """
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -98,11 +99,14 @@ ROW_MAX_H = 7.0    # cm, gallery rows: tallest
 ROW_MIN_H = 4.5    # cm, gallery rows: below this, start a new row
 
 
+@lru_cache(maxsize=None)
 def aspect(path: str) -> float:
+    """Width/height as printed (EXIF rotation applied), read without decoding."""
     with Image.open(ROOT / path) as im:
-        from PIL import ImageOps
-        im = ImageOps.exif_transpose(im)
-        return im.width / im.height
+        w, h = im.size
+        if im.getexif().get(0x0112, 1) in (5, 6, 7, 8):   # rotated 90 degrees
+            w, h = h, w
+        return w / h
 
 
 def img(i: dict, w: float, h: float) -> str:
