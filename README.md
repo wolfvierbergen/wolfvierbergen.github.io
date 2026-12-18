@@ -30,6 +30,12 @@ Sep. 2020 - Jun. 2024
 
 ## EXPERIENCE
 
+### Co-founder, Building & Logistics — Disposed Studio, Haasrode: [website](https://www.disposed.studio/projects)
+2026
+- Design-and-build company with architect Mattia Sarda: woodworking, landscaping and general contracting, using only wood from demolition or B-grade waste streams.
+- Responsible for logistics and construction; built a 40 m² horse stable, a 24 m² garden shed and a 42 m² garden.
+- Projects: [Allotment Garden](/Portfolio-for-Github-pages/Allotment-garden_readme), [Garden Shed](/Portfolio-for-Github-pages/Garden-shed_readme), [Horse Stable](/Portfolio-for-Github-pages/Horse-stable_readme)
+
 ### Mechanical Maintenance Technician — Citribel, Tienen: [click here for pictures](/Portfolio-for-Github-pages/Citribel_readme)
 Aug. 2025
 - Planned maintenance on a citric acid production process.

@@ -56,6 +56,10 @@ def dates(e: dict) -> str:
 
 def bullets(items) -> str:
     items = items or []
+    for b in items:
+        if not isinstance(b, str):
+            raise SystemExit(f"cv.yaml: a bullet was not read as plain text: {b!r}\n"
+                             "Put the bullet in double quotes (a ': ' inside it confuses YAML).")
     if not items:
         return ""
     lines = "\n".join(f"    \\item {esc(b)}" for b in items)

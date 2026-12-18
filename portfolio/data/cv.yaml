@@ -13,6 +13,7 @@
 #        facts:   short label/value pairs in a side box
 #        text:    one paragraph per line
 #      An entry gets a portfolio page if it has images or text.
+#    parent:              -> id of the entry this one belongs to (its project)
 #  Plain text only: & % $ # _ { } ~ ^ \ are escaped automatically.
 #  Use **bold** for emphasis inside bullets.
 # =====================================================================
@@ -42,6 +43,104 @@ education:
     end: Jun. 2024
 
 experience:
+  - id: disposed-studio
+    title: Co-founder, Building & Logistics
+    organisation: Disposed Studio
+    location: Haasrode
+    start: "2026"
+    end: ""
+    resume: true
+    link: https://www.disposed.studio/projects
+    bullets:
+      - "Design-and-build company with architect Mattia Sarda: woodworking, landscaping and general contracting, using only wood from demolition or B-grade waste streams."
+      - Responsible for logistics and construction; built a 40 m² horse stable, a 24 m² garden shed and a 42 m² garden.
+    portfolio: {images: [], text: ""}
+
+  # The three projects below are shown as portfolio pages and web pages,
+  # not as separate lines on the resume (resume: false, parent: disposed-studio).
+  - id: allotment-garden
+    parent: disposed-studio
+    title: Allotment Garden
+    organisation: Disposed Studio
+    location: Heverlee
+    start: "2026"
+    end: ""
+    resume: false
+    webpage: Allotment-garden_readme
+    portfolio:
+      images:
+        - {file: images/allotment-garden/overview.jpg, caption: "The renovated garden with the new shed and wooden walls (photo: Weronika Liz)"}
+        - {file: images/allotment-garden/pond.jpg, caption: "Corten steel pond (photo: Weronika Liz)"}
+        - {file: images/allotment-garden/steps-and-walls.jpg, caption: "Azobé hardwood steps and the Ayous and Fraké walls (photo: Weronika Liz)"}
+        - {file: images/allotment-garden/shed-and-planting.jpg, caption: "Shed, permeable paving and new planting (photo: Mattia Sarda)"}
+        - {file: images/allotment-garden/planting.jpg, caption: "150 plants of 20 species (photo: Mattia Sarda)"}
+      facts:
+        - {label: "Location", value: "Heverlee"}
+        - {label: "Area", value: "42 m²"}
+        - {label: "Work", value: "Removing the cobble floor, garden shed, wooden walls, pond, planting"}
+        - {label: "Materials", value: "Reclaimed Ayous, Fraké and Azobé timber"}
+        - {label: "Project page", value: "disposed.studio/projects/x"}
+      text: |
+        Renovation of a 42 m² patio garden in Heverlee, built almost entirely from salvaged and reclaimed materials.
+        We took out the old hardened cobble floor. The paving was donated for reuse, making way for permeable surfaces and a planting scheme of 150 plants across 20 species.
+        The garden shed and side walls combine Ayous and Fraké timber from discarded production lots with a structural frame of timber recovered through urban mining. Cast-aluminium handles finish the doors, and Azobé hardwood blocks form steps towards a corten steel pond.
+
+  - id: garden-shed
+    parent: disposed-studio
+    title: Garden Shed
+    organisation: Disposed Studio
+    location: Lubbeek
+    start: "2026"
+    end: ""
+    resume: false
+    webpage: Garden-shed_readme
+    portfolio:
+      images:
+        - {file: images/garden-shed/overview.jpg, caption: "The shed in the Hortus Metamorphosis garden (photo: Mattia Sarda)"}
+        - {file: images/garden-shed/front.jpg, caption: "Offcuts as ladder steps for climbing plants (photo: Weronika Liz)"}
+        - {file: images/garden-shed/side.jpg, caption: "Facade of repurposed Osanga decking (photo: Mattia Sarda)"}
+        - {file: images/garden-shed/climbing-structure.jpg, caption: "Climbing structure made from the offcuts (photo: Weronika Liz)"}
+        - {file: images/garden-shed/in-the-garden.jpg, caption: "The butterfly roof follows the slope of the landscape (photo: Mattia Sarda)"}
+      facts:
+        - {label: "Location", value: "Lubbeek"}
+        - {label: "Area", value: "24 m²"}
+        - {label: "Structure", value: "Reclaimed timber frame"}
+        - {label: "Facade", value: "Repurposed Osanga decking"}
+        - {label: "Offcuts reused", value: "About 70%"}
+        - {label: "Project page", value: "disposed.studio/projects/garden-shed"}
+      text: |
+        A 24 m² garden shed in Lubbeek, in the same garden as the horse stable. For this garden we also did the planting, the lawn irrigation, the driveway, the footpath, the terrace and the balcony.
+        A butterfly roof follows the slope of the landscape. The shed has a reclaimed timber frame and a facade of repurposed Osanga decking. The boards were cut to meet the local height regulations, and their staggered arrangement gives the facade its rhythm.
+        About 70% of the offcuts got a second life as a climbing structure for plants, so the shed grows into the garden around it.
+
+  - id: horse-stable
+    parent: disposed-studio
+    title: Horse Stable
+    organisation: Disposed Studio
+    location: Lubbeek
+    start: "2026"
+    end: ""
+    resume: false
+    webpage: Horse-stable_readme
+    portfolio:
+      images:
+        - {file: images/horse-stable/overview.jpg, caption: "The stable in the rural landscape of Flemish Brabant (photo: Mattia Sarda)"}
+        - {file: images/horse-stable/gable.jpg, caption: "Oblique ridge line and Osanga walls (photo: Mattia Sarda)"}
+        - {file: images/horse-stable/with-horse.jpg, caption: "Shelter for two horses (photo: Mattia Sarda)"}
+        - {file: images/horse-stable/stable-door.jpg, caption: "Stable door (photo: Weronika Liz)"}
+        - {file: images/horse-stable/floor-plan.jpg, caption: "Floor plan (drawing: Disposed Studio)"}
+      facts:
+        - {label: "Location", value: "Lubbeek"}
+        - {label: "Area", value: "40 m²"}
+        - {label: "Foundations", value: "Reinforced concrete"}
+        - {label: "Structure", value: "Pine from a demolished warehouse, five arches"}
+        - {label: "Walls", value: "Osanga decking from rejected production stock"}
+        - {label: "Project page", value: "disposed.studio/projects/horse-stable"}
+      text: |
+        A 40 m² barn for two horses in the rural landscape of Flemish Brabant, in the same garden as the garden shed.
+        Reinforced concrete foundations carry a pine timber structure reclaimed from the demolition of an old warehouse. The walls are Osanga decking boards from non-conforming production stock, discarded because of manufacturing imperfections.
+        Five arches form the main structure, and an oblique ridge line sets out the symmetric elevations. A service wall divides the inside: one half is dry storage for feed and riding equipment, the other shelters two horses.
+
   - id: citribel
     title: Mechanical Maintenance Technician
     organisation: Citribel

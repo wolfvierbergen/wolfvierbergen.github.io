@@ -32,7 +32,7 @@
 
 % ---------- Section heading ----------
 \titleformat{\section}{\sffamily\bfseries\large\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-0.6ex}\color{accent}\titlerule]
-\titlespacing*{\section}{0pt}{1.6ex}{1.1ex}
+\titlespacing*{\section}{0pt}{1.3ex}{0.9ex}
 \newcommand{\cvsection}[1]{\section*{#1}}
 
 % ---------- Bullets ----------
@@ -50,7 +50,7 @@
     & {\color{muted}\small #4}
   \end{tabularx}\par
   #5%
-  \vspace{0.9ex}}
+  \vspace{0.75ex}}
 
 % \cvedu{degree}{institution}{location}{dates}
 \newcommand{\cvedu}[4]{%
