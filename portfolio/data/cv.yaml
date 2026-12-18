@@ -47,7 +47,14 @@ experience:
     bullets:
       - Planned maintenance on a citric acid production process.
       - Welding, replacing drive belts and motors, disassembling a turbine dryer.
-    portfolio: {images: [], text: ""}
+    portfolio:
+      images:
+        - {file: images/citribel/centrifuge-lifting.jpg, caption: "Lifting a centrifuge out of the process line with chain hoists"}
+        - {file: images/citribel/centrifuge-forklift.jpg, caption: "Moving the centrifuge to the workshop"}
+        - {file: images/citribel/disassembled-linkage.jpg, caption: "Disassembled linkage and bearing"}
+        - {file: images/citribel/protective-suit.jpg, caption: "Chemical protective suit for work on the process"}
+        - {file: images/citribel/site-at-night.jpg, caption: "The Citribel site in Tienen at night"}
+      text: ""
 
   - id: donaldson
     title: Engineering Intern (Bachelor's thesis)
@@ -168,36 +175,10 @@ projects:
     portfolio:
       images:
         - {file: images/windtunnel/overview.jpg, caption: "The complete assembled wind tunnel"}
-        - {file: images/windtunnel/v1-img_2843.jpg, caption: ""}
-        - {file: images/windtunnel/v1-sketch-223928.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-223938.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-223946.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-223953.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-224001.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-224017.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-224034.png, caption: ""}
-        - {file: images/windtunnel/v1-sketch-224056.png, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_2865.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_2866.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_2867.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3349.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3353.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3355.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3356.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3482.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3484.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3564.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3570.jpg, caption: ""}
-        - {file: images/windtunnel/v2-construction-img_3577.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3534.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3535.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3536.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3537.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3538.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3539.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3540.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_3541.jpg, caption: ""}
-        - {file: images/windtunnel/v2-general-img_4460.jpg, caption: ""}
+        - {file: images/windtunnel/honeycomb-inlet.jpg, caption: "Inlet with the honeycomb flow straightener"}
+        - {file: images/windtunnel/honeycomb.jpg, caption: "Honeycomb of 6600 straws (6 mm diameter, 60 mm long)"}
+        - {file: images/windtunnel/fan-propeller.jpg, caption: "One of the four fans: brushless 210 W motor with a three-blade propeller"}
+        - {file: images/windtunnel/pitot-tube.png, caption: "Measuring air speed with a pitot tube and liquid manometer"}
       text: ""
 
   - id: fablab
