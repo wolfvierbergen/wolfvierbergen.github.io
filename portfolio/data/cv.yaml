@@ -6,6 +6,8 @@
 #    resume: true/false   -> show on the one-page resume (page 1) or not
 #    bullets:             -> short bullets used on the resume page
 #    link:                -> optional URL; the title becomes a clickable link
+#    webpage:             -> name of a generated web page in Portfolio-for-Github-pages/
+#                            (made by `make pages`); also used as the link
 #    portfolio:           -> material for the portfolio pages (not page 1):
 #        images:  first one is the big picture; others form a gallery
 #        facts:   short label/value pairs in a side box
@@ -47,6 +49,7 @@ experience:
     start: Aug. 2025
     end: ""
     resume: true
+    webpage: Citribel_readme
     bullets:
       - Planned maintenance on a citric acid production process.
       - Welding, replacing drive belts and motors, disassembling a turbine dryer.
@@ -72,6 +75,7 @@ experience:
     start: Oct. 2023
     end: May 2024
     resume: true
+    webpage: Donaldson_readme
     bullets:
       - Automated an oil filter test bench using **LabVIEW**, as part of my bachelor's thesis.
     portfolio:
@@ -103,6 +107,7 @@ projects:
     start: Oct. 2024
     end: Jun. 2025
     resume: true
+    webpage: Pneumatic-muscle_readme
     bullets:
       - Developed air-powered actuators for cardiac catheters (max. 5 mm diameter) that increase force output **3.8x**, for more stable positioning during heart procedures.
       - Built and tested miniaturised artificial muscles; studied how braid angle and diameter affect force and contraction. Found a 40% loss from friction and stretch along the 1+ m catheter.
@@ -132,6 +137,7 @@ projects:
     start: Aug. 2024
     end: Oct. 2024
     resume: true
+    webpage: EcoQanat_readme
     bullets:
       - Team of 4 developing a business plan, finalist at the Future Hospitality Summit in Dubai; responsible for the technical concept of a more efficient air-cooling system.
       - Pitched the idea to a jury of international investors.
@@ -141,7 +147,7 @@ projects:
         - {file: images/ecoqanat/finals.jpg, caption: "Pitching on stage at the Sustainable Hospitality Challenge finals"}
       facts:
         - {label: "Team", value: "4 students"}
-        - {label: "My role", value: "Technical design of the cooling system"}
+        - {label: "My role", value: "Technical concept of the cooling system"}
         - {label: "Result", value: "Finalist, Future Hospitality Summit, Dubai"}
         - {label: "Energy use", value: "30% lower than conventional cooling"}
       text: |
@@ -210,6 +216,7 @@ projects:
     start: Apr. 2019
     end: Jun. 2021
     resume: true
+    webpage: CNC-machine_readme
     bullets:
       - Constructed a 3-axis CNC mill with an Arduino and stepper motors; three iterations to improve stability and performance.
     portfolio:

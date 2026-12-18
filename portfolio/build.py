@@ -62,9 +62,22 @@ def bullets(items) -> str:
     return f"  \\begin{{cvitems}}\n{lines}\n  \\end{{cvitems}}"
 
 
+SITE_URL = ""   # set in main() from personal.website
+
+
+def entry_link(e: dict) -> str:
+    """The entry's online page: `link`, or its generated `webpage`."""
+    if e.get("link"):
+        return url(e["link"])
+    if e.get("webpage") and SITE_URL:
+        return url(f"{SITE_URL}/Portfolio-for-Github-pages/{e['webpage']}")
+    return ""
+
+
 def title_with_link(e: dict) -> str:
     t = esc(e["title"])
-    return f"\\href{{{url(e['link'])}}}{{{t}}}" if e.get("link") else t
+    link = entry_link(e)
+    return f"\\href{{{link}}}{{{t}}}" if link else t
 
 
 def write(name: str, body: str) -> None:
@@ -187,7 +200,7 @@ def portfolio_page(e: dict, kicker: str, subtitle: str) -> str:
     paras = [l.strip() for l in str(pf.get("text") or "").splitlines() if l.strip()]
     facts = "".join(f"\\pffact{{{esc(f['label'])}}}{{{esc(f['value'])}}}" for f in pf.get("facts") or [])
     body = "\n\n".join(esc(x) for x in paras)
-    link = url(e["link"]) if e.get("link") else ""
+    link = entry_link(e)
     out = [f"\\pfheader{{{kicker}}}{{{esc(e['title'])}}}{{{subtitle}}}{{{dates(e)}}}{{{link}}}"]
     if images and aspect(images[0]["file"]) < 1.15:        # portrait/square: next to the text
         a = aspect(images[0]["file"])
@@ -249,6 +262,8 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
 
     p = cv["personal"]
+    global SITE_URL
+    SITE_URL = str(p.get("website", "")).rstrip("/")
     macros = {
         "cvname": esc(p.get("name")),
         "cvtitle": esc(p.get("title")),
